@@ -6,6 +6,7 @@ struct LogbookView: View {
     @State private var isSyncing = false
     @State private var showSyncResult = false
     @State private var syncMessage: String = ""
+    @State private var showDeleteAllAlert = false
     
     var body: some View {
         NavigationView {
@@ -66,6 +67,15 @@ struct LogbookView: View {
                             Label("Synchronisation bidirectionnelle", systemImage: "arrow.triangle.2.circlepath")
                         }
                         .disabled(isSyncing)
+
+                        Divider()
+
+                        Button(role: .destructive) {
+                            showDeleteAllAlert = true
+                        } label: {
+                            Label("Tout supprimer", systemImage: "trash")
+                        }
+                        .disabled(isSyncing)
                         
                     } label: {
                         if isSyncing {
@@ -80,6 +90,14 @@ struct LogbookView: View {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(syncMessage)
+            }
+            .alert("Supprimer tous les vols ?", isPresented: $showDeleteAllAlert) {
+                Button("Annuler", role: .cancel) {}
+                Button("Tout supprimer", role: .destructive) {
+                    dataManager.deleteAllFlights()
+                }
+            } message: {
+                Text("Tous les vols locaux seront supprimés. Tu pourras les réimporter depuis Google Sheets.")
             }
         }
     }
@@ -155,4 +173,3 @@ struct LogbookView: View {
         isSyncing = false
     }
 }
-

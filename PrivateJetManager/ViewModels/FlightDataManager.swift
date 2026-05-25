@@ -26,23 +26,7 @@ final class FlightDataManager: ObservableObject {
            let decoded = try? JSONDecoder().decode([Flight].self, from: data) {
             flights = decoded
         } else {
-            flights = [
-                Flight(
-                    id: UUID(),
-                    departureDate: Date().addingTimeInterval(-86400 * 5),
-                    arrivalDate: Date().addingTimeInterval(-86400 * 5 + 4320),
-                    departure: "LFPG",
-                    arrival: "EGLL",
-                    aircraft: "Citation CJ3",
-                    registration: "F-HXYZ",
-                    picName: "Jean Dupont",
-                    remarks: "Vol commercial",
-                    fuel: 0,
-                    isCompleted: true,
-                    googleEventId: nil,
-                    lastSyncDate: nil
-                )
-            ]
+            flights = []
         }
     }
 
@@ -87,6 +71,11 @@ final class FlightDataManager: ObservableObject {
 
     func deleteFlight(id: UUID) {
         deleteFlights(ids: [id])
+    }
+
+    func deleteAllFlights() {
+        flights = []
+        saveFlights()
     }
 
     func updateFlight(_ flight: Flight) {
