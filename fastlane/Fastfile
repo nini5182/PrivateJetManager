@@ -17,7 +17,7 @@ platform :ios do
       git_url: "https://#{ENV["MATCH_GIT_TOKEN"]}@github.com/nini5182/Match-Secrets.git",
       keychain_name: "build.keychain",
       keychain_password: ENV["MATCH_KEYCHAIN_PASSWORD"],
-      readonly: true
+      readonly: false
     )
 
     update_code_signing_settings(
